@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "id": "fix-voice-audio",
+    "subject": "Replace VDO.Ninja hidden iframe with direct WebRTC+Nostr signaling for voice audio",
+    "status": "pending",
+    "description": "nostr-voice.js uses an invisible VDO.Ninja iframe (1px, opacity:0) for audio. Browser audio from hidden cross-origin iframes is unreliable. Replace with direct getUserMedia + RTCPeerConnection per peer, using Nostr kind 30078 events for WebRTC signaling (offer/answer/ICE). Audio elements are created in the main page context where autoplay works after user interaction.",
+    "blocking": [],
+    "blockedBy": [],
+    "effort": "medium",
+    "category": "bug",
+    "acceptance": [
+      "nostr-voice.js uses getUserMedia instead of VDO.Ninja iframe",
+      "RTCPeerConnection created per peer using Nostr for signaling",
+      "Audio elements attached to document.body in main page context",
+      "toggleMic() mutes/unmutes via track.enabled",
+      "toggleDeafen() mutes/unmutes remote audio elements",
+      "window.lk and window.nostrVoice both set to nostrVoice",
+      "Participant list updates correctly on join/leave"
+    ],
+    "edge_cases": [
+      "Glare (both peers initiate): resolved by pubkey string comparison - higher pubkey always initiates",
+      "ICE candidates arriving before peer created: _getPeer creates peer on demand",
+      "User not logged in: _publishPresence guards with auth.isLoggedIn()",
+      "Browser denies microphone: caught in connect() with user-facing error message"
+    ]
+  }
+]
