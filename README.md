@@ -2,6 +2,11 @@
 
 A Nostr-based decentralized chat and voice communication platform. Communicate securely using Nostr protocol with end-to-end encrypted messaging, real-time voice channels, and file sharing. Authenticate via Ethereum wallet using Passport and SIWE (Sign-In with Ethereum).
 
+**Organization**: [anEntrypoint](https://github.com/anEntrypoint)  
+**Live Site**: [247420.xyz](http://247420.xyz)  
+**GitHub Repository**: [github.com/anEntrypoint/247420.xyz](https://github.com/anEntrypoint/247420.xyz)  
+**License**: [The Unlicense](https://opensource.org/licenses/unlicense) (Public Domain)
+
 ## Features
 
 - **Nostr Integration** — Decentralized messaging protocol for secure, censorship-resistant communication
@@ -31,6 +36,26 @@ npm start
 ```
 
 Navigate to [`http://localhost:3000`](http://localhost:3000).
+
+## Recent Progress (April 2026)
+
+### Week of April 7-14
+- ✅ **Native WebRTC Voice Implementation** — Replaced VDO.Ninja iframe with custom WebRTC signaling via Nostr protocol, improving privacy and eliminating external service dependency
+- ✅ **Documentation Refresh** — Updated README with detailed architecture, tech stack, and feature descriptions
+- ✅ **Code Cleanup** — Updated gitignore for build artifacts
+
+### Major Milestones (Last 30 Days)
+- **Complete Nostr Platform** — Integrated Nostr protocol for decentralized messaging, presence tracking, and event distribution
+- **WebRTC Voice Channels** — Peer-to-peer voice communication with room-based isolation and automatic discovery
+- **Multi-relay Support** — Connect to multiple Nostr relays for redundancy and decentralization
+- **Invite System** — Shareable invite links for channel access with improved UX
+- **Server Metadata** — Broadcasting server capabilities and configuration via Nostr events
+
+### Current Status
+- **Feature Complete**: Core platform functionality (chat, voice, file sharing, presence)
+- **Production Ready**: Architecture stable, WebRTC implementation robust
+- **Deployment**: Live at 247420.xyz with manual deployment workflow
+- **Testing**: Manual testing and integration validation completed
 
 ## Architecture
 
@@ -158,21 +183,80 @@ Works best on:
 - Safari 15+
 - Edge 90+
 
+## Project Status
+
+### What's Working
+✅ User authentication via Ethereum wallet (SIWE)  
+✅ Real-time chat across Nostr relays  
+✅ Peer-to-peer voice communication (WebRTC)  
+✅ File sharing in channels  
+✅ User presence and online status  
+✅ Threaded conversations  
+✅ Multi-relay redundancy  
+✅ Native browser implementation (no external plugins needed)  
+
+### Current Deployment
+- **Live Site**: 247420.xyz (active)
+- **Primary Branch**: `master`
+- **Development Workflow**: Feature branches with manual deployment
+- **CI/CD**: Not yet automated (manual testing and deployment)
+
+### Next Steps for Production
+1. Automated CI/CD pipeline (GitHub Actions)
+2. Performance monitoring and alerting
+3. User analytics and usage tracking
+4. Advanced moderation tools
+5. Mobile app development (React Native)
+6. GraphQL API (Apollo integration ready)
+
 ## Building for Production
 
 The frontend React bundle is built and placed in `web/dist/`, which is served statically by Express.
+
+```bash
+npm run build
+npm start
+```
+
+For deployment to a hosting platform:
+1. Ensure all environment variables are configured
+2. Database migrations run on startup
+3. Nostr relay configuration is set
+4. Session secret is unique and secure (change default in production)
 
 ## License
 
 [The Unlicense](https://opensource.org/licenses/unlicense)
 
+## anEntrypoint Organization
+
+**anEntrypoint** is a community-driven organization focused on building decentralized communication tools powered by Nostr and Ethereum. The organization develops open-source protocols and applications that prioritize privacy, censorship-resistance, and user control.
+
+### Organization Goals
+- Build decentralized alternatives to centralized communication platforms
+- Implement Nostr protocol standards and best practices
+- Create secure Ethereum-based authentication for web applications
+- Foster community contributions and collaborative development
+- Maintain open-source, license-free code
+
+### Repository
+- **Organization GitHub**: [github.com/anEntrypoint](https://github.com/anEntrypoint)
+- **Main Project**: 247420.xyz (decentralized chat & voice)
+
 ## Community
 
 - **GitHub**: [github.com/anEntrypoint/247420.xyz](https://github.com/anEntrypoint/247420.xyz)
 - **Organization**: [github.com/anEntrypoint](https://github.com/anEntrypoint)
+- **Live Platform**: [247420.xyz](http://247420.xyz)
 
 ## Credits
 
 Originally based on [passport-ethereum-siwe](https://www.passportjs.org/packages/passport-ethereum-siwe/) example by Jared Hanson.
 
 Evolved into a decentralized Nostr-based communication platform by the anEntrypoint community.
+
+### Key Contributors
+- Nostr Protocol Integration
+- WebRTC Voice Implementation
+- Ethereum SIWE Authentication
+- Multi-relay Architecture
